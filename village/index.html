@@ -1054,7 +1054,7 @@ const CONFIG={api:"",jeu:"",noms:["Achraf","Arthur","Caroline","Cyrielle","Driss
  soiree:"2026-12-16T00:00:00+01:00",
  /* Quand on sait : rdv:{lieu:"Nom du lieu",adresse:"12 rue ..., Ville",quand:"2026-12-16T19:30:00+01:00"} */
  rdv:{lieu:"Campus Rocket School",adresse:"",quand:"2026-12-16T18:00:00+01:00"},
-  club:"",
+  club:"https://script.google.com/macros/s/AKfycbwy9Did1_0j8fOX7aYkMSCwAME8IUDXSZ6BX6zMs0hyPx0mdOw9mHtOo_DZ6EQTUwr1bg/exec",
   liste:"https://script.google.com/macros/s/AKfycbwy9Did1_0j8fOX7aYkMSCwAME8IUDXSZ6BX6zMs0hyPx0mdOw9mHtOo_DZ6EQTUwr1bg/exec",
   /* Fiches du calendrier, dans l'ordre des jours (30 nov, 1er déc, ..., 16 déc), 17 personnes :
   fiches:[{nom:"Achraf",ref:"Sa ref",phrase:"Sa phrase culte"}, ...] */
@@ -2105,7 +2105,7 @@ etiquettes();maj();setInterval(maj,30000);
  const TOTAL=CONFIG.noms.length,sid=ls.get("sid",null)||(()=>{const v=Math.random().toString(36).slice(2,12);ls.set("sid",v);return v})();
  const Club={demo:!CONFIG.club,
   async etat(){if(this.demo){const r=graine(7),moi=ls.get("cadeau",null),b=ls.get("mesBoules",0),lu=ls.get("lutin","");const pod=[["Biscotte de Minuit",412],["Grelot du Grenier",388],["Praline en Cavale",251],["Flocon du Placard",190],["Moufle sous la Neige",133]];if(lu){const k=pod.find(p=>p[0]===lu);if(k)k[1]+=b;else pod.push([lu,b])}pod.sort((a,b)=>b[1]-a[1]);return{ok:true,prets:moi?1:0,enLigne:3+Math.floor(Math.random()*5),boules:1840+b,podium:pod.slice(0,5)}}
-   const r=await fetch(CONFIG.club+"?club=1&sid="+encodeURIComponent(sid));return r.json()},
+   const r=await fetch(CONFIG.club+"?club=1&lid="+encodeURIComponent(sid));return r.json()},
   async envoyer(d){if(this.demo)return{ok:true};const rep=/^repas/.test(d.type||"");if(rep)this.last=Date.now();const r=await fetch(CONFIG.club,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({club:1,sid,...d})}),j=await r.json();if(rep&&j&&j.repas){this.last=Date.now();if(JSON.stringify(j.repas)!==JSON.stringify(Repas.lire())){Repas.ecrire(j.repas);window.__racMaj&&window.__racMaj()}}return j}};
  let E={prets:0,enLigne:1,boules:0,podium:[]};
  const CADC=["#d81e3a","#2f6fd6","#f0c25a","#3a8f5c","#8a5fd0","#f58fb4"],cadSvg='<svg viewBox="0 0 24 30" aria-hidden="true"><path class="fl" d="M12 0v8"/><rect class="bx" x="3" y="13" width="18" height="15" rx="2"/><rect class="cv" x="2" y="10" width="20" height="5" rx="1.5"/><path class="rb" d="M12 10v18M12 10c-2-4-6-4-6-1.5S10 10 12 10c2 0 6 1 6-1.5S14 6 12 10"/></svg>';

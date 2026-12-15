@@ -2108,7 +2108,7 @@ etiquettes();maj();setInterval(maj,30000);
 
  /* la raclette : qui ramène quoi ? */
  const REPAS=CONFIG.repas||["Fromage à raclette","Fromage à raclette (bis)","Fromage à raclette (ter)","Pommes de terre","Charcuterie","Cornichons et petits oignons","Pain","Salade verte","Boissons sans alcool","Boissons","Dessert","Appareil à raclette","Deuxième appareil à raclette","Assiettes, couverts, serviettes"];
- const Repas={lire(){const m=ls.get("repas",null);if(m)return m;const d={};if(DEMO){d["Pain#1"]="Léo";d["Charcuterie#1"]="Caroline";d["Appareil à raclette#1"]="Mathias";d["Fromage à raclette#2"]="Jade";d["Boisson au choix#1"]="Ulysse"}return{prises:d,ajouts:[],det:DEMO?{"Boisson au choix#1":"Ice Tea pêche"}:{}}},ecrire(m){ls.set("repas",m)}};
+ const Repas={lire(){const m=ls.get("repas",null);if(m)return m;return{prises:{},ajouts:[],det:{}}},ecrire(m){ls.set("repas",m)}};
  const feuilleRepas=()=>{const el=document.createElement("div");el.className="poste repas";const m=Repas.lire(),moi=ls.get("moi",""),L=[...REPAS,...m.ajouts],pris=L.filter(x=>m.prises[x]).length;
   el.innerHTML='<h3>La raclette du 16</h3><p>Qui ramène quoi ? Chacun prend une ligne. Si tout est pris, on mange quand même.</p><div class="hGros"><span class="hBar"><i style="width:'+(pris/L.length*100)+'%"></i></span><b>'+pris+' / '+L.length+'</b></div>'+
    '<label for="rMoi">Tu es</label>'+choixNom("rMoi","Choisis ton prénom")+'<ul class="rL">'+L.map(x=>{const q=m.prises[x];return'<li><span>'+txt(x)+'</span>'+(q?(q===moi?'<button type="button" class="rMoi" data-x="'+txt(x)+'">Toi · lâcher</button>':'<em>'+txt(q)+'</em>'):'<button type="button" class="rPrend" data-x="'+txt(x)+'">Je ramène</button>')+'</li>'}).join("")+'</ul>'+

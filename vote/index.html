@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Unbounded:wght@700;900&display=swap"><link rel="stylesheet" href="base.css"><title>Les trophées des M32</title><meta property="og:title" content="Les trophées des M32"><meta property="og:description" content="Deux trophées, deux votes, 20 secondes.">
+<style>
+main{width:min(100%,860px);margin:0 auto;padding:clamp(30px,6vh,72px) 24px 26px}
+h1{font-size:clamp(30px,8.4vw,60px)}.q{font-size:clamp(17px,2.4vw,21px);margin-top:14px;max-width:34em}
+.noms{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:22px;padding:0;list-style:none}
+.noms button{width:100%;text-align:left;min-height:46px;padding:8px 0;font-size:20px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.28);transition:padding .2s,border-color .2s}
+.noms button.ok{padding-left:10px;border-color:#fff}@media(hover:hover){.noms button:hover{padding-left:10px;border-color:#fff}}.noms button.ok{font-weight:700;background:rgba(255,255,255,.16)}
+@media(min-width:700px){.noms{grid-template-columns:repeat(3,1fr)}}
+.retour{padding:12px 0;margin-top:10px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.choix{margin:26px 0 30px}.choix p{font-size:18px}.choix b{display:block;font:900 clamp(30px,9vw,54px)/1.1 Unbounded,sans-serif;margin:2px 0 22px;overflow-wrap:anywhere}
+.noms button:disabled{cursor:default;border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.62);padding-left:0}.noms small{font-size:14px;font-weight:500;margin-left:6px}
+#err{margin-top:16px;font-weight:700;background:#fff;color:#970a22;padding:12px 16px}
+</style></head><body><canvas id="neige" aria-hidden="true"></canvas><main id="m" aria-live="polite"><h1>Les trophées des M32</h1><p class="q">Une seconde, on ouvre l'urne.</p></main><div class="village" aria-hidden="true"><img src="img/chalet0.webp" alt=""><img src="img/chalet3.webp" alt=""><img src="img/chalet2.webp" alt=""><img src="img/pin.webp" alt=""><img src="img/pin.webp" alt=""><img class="large" src="img/pin.webp" alt=""><img class="large" src="img/pin.webp" alt=""></div>
+<script src="commun.js"></script><script src="vote.js"></script></body></html>

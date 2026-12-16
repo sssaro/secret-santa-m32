@@ -1,0 +1,23 @@
+:root{--nuit:#141d4f;--indigo:#33418f;--mauve:#8d7fc4;--aube:#f5b3bd;--cerise:#c8102e;--encre:#1b2454;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{background:var(--nuit)}
+body{font:500 17px/1.5 Figtree,sans-serif;color:#fff;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;position:relative;isolation:isolate}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-2}
+body::before{background:linear-gradient(#141d4f,#33418f 48%,#6f69b4 76%,#c79bbf)}
+body::after{background:linear-gradient(#070b24,#111944 70%,#1b2454);opacity:0;transition:opacity 1.1s}
+body.noir::after{opacity:1}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta{font:700 17px Figtree,sans-serif;background:var(--cerise);color:#fff;padding:16px 28px;border-radius:6px;transition:background .2s,transform .15s}
+.cta:hover{background:#a90d26}.cta:active{transform:scale(.98)}.cta:disabled{opacity:.6}
+#neige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.village{margin-top:auto;flex:none;position:relative;height:clamp(130px,21vh,250px);pointer-events:none;overflow:hidden}
+.village::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:120px;background:#f4f0fa;border-radius:50% 50% 0 0/100% 100% 0 0;transition:background 1.1s}
+.village img{position:absolute;bottom:22px;height:72%;transition:filter 1.1s}
+.noir .village img{filter:brightness(.22) saturate(.6)}.noir .village::after{background:#3a427a}
+.village img:nth-child(1){left:3%}.village img:nth-child(2){left:36%;height:62%}.village img:nth-child(3){right:3%}
+.village img:nth-child(4){left:25%;height:84%;bottom:16px}.village img:nth-child(5){right:26%;height:92%;bottom:14px}
+.village .large{display:none}
+@media(min-width:800px){.village img:nth-child(1){left:8%}.village img:nth-child(2){left:44%}.village img:nth-child(3){right:9%}.village img:nth-child(4){left:27%}.village img:nth-child(5){right:29%}.village .large{display:block}.village img:nth-child(6){left:1%;height:80%}.village img:nth-child(7){right:1%;height:70%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

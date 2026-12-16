@@ -98,3 +98,6 @@ h1.moyen{font-size:clamp(28px,7.6vw,56px);line-height:1.06}
  .fin .texte{padding-top:5vh}.hameau{width:min(60vw,94vh)}
 }
 @media(max-height:660px){.rueScene{--w:min(50vw,29dvh)}.rueScene h1{font-size:23px}.rueScene .q{display:none}.rueScene .texte{padding-top:16px}.acte .heros{height:37vh}.duo .heros{height:31vh!important}.sol .cta{min-height:48px;padding:11px 24px}}
+.maison.vide img,.noir .maison.vide img{filter:brightness(.3) saturate(.35)}.maison.vide::before{display:none}.maison.vide.sursaut img{filter:brightness(1)}
+.don.renvoi{animation:renvoi 1.15s ease-in-out}@keyframes renvoi{35%{transform:translateY(calc(var(--w)*.2)) scale(.5)}50%{transform:translateY(calc(var(--w)*.24)) scale(.4)}72%{transform:translateY(-70px) rotate(220deg) scale(1.15)}100%{transform:translateY(0) rotate(360deg)}}
+.sol b{font-size:clamp(27px,8.4vw,60px)}
